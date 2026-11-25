@@ -8,12 +8,14 @@
  * Author: Neofix
  * Author URI: http://neofix.ch
  * Text Domain: simple-downloads-list
+ * Domain Path: /languages
  */
 
 if (! defined('ABSPATH')) {
     exit; // Exit if accessed directly.
 }
 
+define('NEOFIX_SDL_FILE', __FILE__);
 define('NEOFIX_SDL_PATH', plugin_dir_url(__FILE__));
 define('NEOFIX_SDL_PATH_LOCAL', __DIR__);
 

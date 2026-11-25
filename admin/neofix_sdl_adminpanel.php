@@ -45,6 +45,7 @@ class NeofixSdlEditor
             $script_asset['version'],
             true // Load in footer
         );
+        wp_set_script_translations('sdl-admin-script', 'simple-downloads-list', NEOFIX_SDL_PATH_LOCAL . '/languages');
 
         // Enqueue media uploader, required for media selection
         wp_enqueue_media();
