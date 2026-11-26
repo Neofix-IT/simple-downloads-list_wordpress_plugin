@@ -1,5 +1,9 @@
 <?php
 
+if (! defined('ABSPATH')) {
+    exit; // Exit if accessed directly.
+}
+
 class NeofixSdlSetup
 {
     function __construct()
@@ -24,7 +28,7 @@ class NeofixSdlSetup
         if (get_transient('neofix_sdl_admin_notice')) {
 ?>
             <div class="updated notice is-dismissible">
-                <p><?php echo __('Thank you for using Simple Downloads List! <strong>You are awesome</strong>.', 'simple-downloads-list'); ?></p>
+                <p><?php echo wp_kses(__('Thank you for using Simple Downloads List! <strong>You are awesome</strong>.', 'simple-downloads-list'), array('strong' => array())); ?></p>
             </div>
 <?php
             /* Delete transient, only display this notice once. */

@@ -1,4 +1,9 @@
 <?php
+
+if (! defined('ABSPATH')) {
+    exit; // Exit if accessed directly.
+}
+
 global $wpdb;
 $table_name = $wpdb->prefix . 'neofix_sdl';
 
@@ -12,12 +17,12 @@ $result = $wpdb->get_results($query);
 ?>
 
 <div id="neofix_sdl" <?php echo $block_wrapper_attributes ?? ''; ?>>
-    <input type="text" id="neofix_sdl_search" onkeyup="filterSDL()" placeholder="<?php echo __('Search...', 'simple-downloads-list') ?>">
+    <input type="text" id="neofix_sdl_search" onkeyup="filterSDL()" placeholder="<?php esc_attr_e('Search...', 'simple-downloads-list'); ?>">
     <table id="neofix_sdl_table">
         <thead>
             <tr>
-                <th scope="col"><?php echo __('Name', 'simple-downloads-list') ?></th>
-                <th scope="col"><?php echo __('Description', 'simple-downloads-list') ?></th>
+                <th scope="col"><?php esc_html_e('Name', 'simple-downloads-list'); ?></th>
+                <th scope="col"><?php esc_html_e('Description', 'simple-downloads-list'); ?></th>
                 <th scope="col"></th>
             </tr>
         </thead>
@@ -26,11 +31,11 @@ $result = $wpdb->get_results($query);
             foreach ($result as $row) {
             ?>
                 <tr>
-                    <td class="column_1" data-label="<?php echo __('Name', 'simple-downloads-list') ?>"><?php echo (empty($row->name) ? '&nbsp;' : esc_html($row->name)) ?></td>
-                    <td class="column_2" data-label="<?php __('Description', 'simple-downloads-list') ?>"><?php echo (empty($row->description) ? '&nbsp;' : nl2br(esc_html($row->description))) ?></td>
+                    <td class="column_1" data-label="<?php esc_attr_e('Name', 'simple-downloads-list'); ?>"><?php echo (empty($row->name) ? '&nbsp;' : esc_html($row->name)) ?></td>
+                    <td class="column_2" data-label="<?php esc_attr_e('Description', 'simple-downloads-list'); ?>"><?php echo (empty($row->description) ? '&nbsp;' : nl2br(esc_html($row->description))) ?></td>
                     <td class="column_3">
                         <a class="sdl_download" href="<?php echo empty($row->download) ? '#' : esc_url($row->download); ?>" download>
-                            <?php echo __('Download', 'simple-downloads-list'); ?>
+                            <?php esc_html_e('Download', 'simple-downloads-list'); ?>
                         </a>
                     </td>
 
@@ -41,7 +46,7 @@ $result = $wpdb->get_results($query);
             ?>
                 <tr>
                     <td colspan="3" class="no-data" style="text-align: center;">
-                        <p><?php echo __('No downloads available', 'simple-downloads-list') ?></p>
+                        <p><?php esc_html_e('No downloads available', 'simple-downloads-list'); ?></p>
                     </td>
                 </tr>
             <?php } ?>
