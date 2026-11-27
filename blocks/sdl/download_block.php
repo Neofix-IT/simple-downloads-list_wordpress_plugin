@@ -26,7 +26,7 @@ class SDL_Download_Block
     }
 
     /**
-     * Registers alle the neccessary api routes required fot the download block
+     * Registers all the necessary api routes required for the download block
      */
     function register_api_routes()
     {
@@ -36,7 +36,7 @@ class SDL_Download_Block
             array(
                 'methods' => 'GET',
                 'callback' => array($this, 'sdl_preview'),
-                'permission_callback' => array($this, 'has_admin_privilege')
+                'permission_callback' => array($this, 'can_edit_posts')
             )
         );
         register_rest_route(
@@ -45,19 +45,22 @@ class SDL_Download_Block
             array(
                 'methods' => 'GET',
                 'callback' => array($this, 'get_download_categories'),
-                'permission_callback' => array($this, 'has_admin_privilege')
+                'permission_callback' => array($this, 'can_edit_posts')
             )
         );
     }
 
-    function has_admin_privilege()
+    /**
+     * Everyone who can use the block editor may preview the (public) list.
+     */
+    function can_edit_posts()
     {
-        return current_user_can('administrator');
+        return current_user_can('edit_posts');
     }
 
-    /** 
+    /**
      * Retrieves distinct download categories from WP-DB and returns an array
-     * 
+     *
      * @return array
      */
     function get_download_categories()
@@ -65,23 +68,17 @@ class SDL_Download_Block
         global $wpdb;
         $table_name = $wpdb->prefix . "neofix_sdl";
 
-        $result = $wpdb->get_results("SELECT DISTINCT `category` FROM `$table_name` WHERE `category` IS NOT NULL AND `category` <> '' AND `deleted` IS false ORDER BY `category` DESC");
-        $categories = array();
-
-        foreach ($result as $category) {
-            $categories[] = esc_html($category->category);
-        }
-        return $categories;
+        return $wpdb->get_col("SELECT DISTINCT `category` FROM `$table_name` WHERE `category` IS NOT NULL AND `category` <> '' AND `deleted` IS FALSE ORDER BY `category` ASC");
     }
 
     /**
      * Generates a preview of the list based on the url parameter `category`
-     * 
-     * @param object $data	the request object
+     *
+     * @param WP_REST_Request $request the request object
      */
-    function sdl_preview($data)
+    function sdl_preview(WP_REST_Request $request)
     {
-        $category = esc_sql($data->get_param('category')) ?? "";
+        $category = sanitize_text_field((string) $request->get_param('category'));
 
         ob_start();
         include NEOFIX_SDL_PATH_LOCAL . '/templates/download_lists/list_1.php';
