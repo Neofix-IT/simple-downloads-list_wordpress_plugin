@@ -16,28 +16,12 @@ import { useBlockProps, InspectorControls } from "@wordpress/block-editor";
 import apiFetch from "@wordpress/api-fetch";
 import { addQueryArgs } from "@wordpress/url";
 
-import { useState, useEffect } from "@wordpress/element";
-
-/**
- * Imports the RawHTML from WP JSX components
- *
- * Used for raw HTML element within the edit function
- */
-import { RawHTML } from "@wordpress/element";
+import { useState, useEffect, RawHTML } from "@wordpress/element";
 
 /**
  * Import Selectcontrol for the sidebar block settings
  */
-import { SelectControl, PanelBody } from "@wordpress/components";
-
-// Optional: Add editor styles
-// /**
-//  * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
-//  * Those files can contain any CSS code that gets applied to the editor.
-//  *
-//  * @see https://www.npmjs.com/package/@wordpress/scripts#using-css
-//  */
-// import "./editor.scss";
+import { SelectControl, PanelBody, Spinner } from "@wordpress/components";
 
 /**
  * The edit function describes the structure of your block in the context of the
@@ -48,28 +32,26 @@ import { SelectControl, PanelBody } from "@wordpress/components";
  * @return {Element} Element to render.
  */
 export default function Edit({ attributes: { category }, setAttributes }) {
-  //const { editPost } = useDispatch( 'core/editor' );
-  const [categories, setCategories] = useState([]);
-  const [blockContent, setBlockContent] = useState(
-    "<p>" + __("Loading", "simple-downloads-list") + "...</p>"
-  );
+  const [categories, setCategories] = useState(null);
+  const [blockContent, setBlockContent] = useState(null);
+
   useEffect(() => {
-    apiFetch({ path: `neofix-sdl/v1/download-categories/` }).then((data) => {
-      setCategories(data);
-    });
+    apiFetch({ path: "neofix-sdl/v1/download-categories/" })
+      .then(setCategories)
+      .catch(() => setCategories([]));
   }, []);
 
   useEffect(() => {
     apiFetch({
-      path: addQueryArgs(`neofix-sdl/v1/editor-preview/`, {
-        category: category,
+      path: addQueryArgs("neofix-sdl/v1/editor-preview/", {
+        category: category ?? "",
       }),
-    }).then((data) => {
-      setBlockContent(data);
-    });
-  }, [category]); // category is a dependency now
+    })
+      .then(setBlockContent)
+      .catch(() => setBlockContent(""));
+  }, [category]);
 
-  var settings;
+  let settings;
   if (categories) {
     settings = (
       <SelectControl
@@ -85,7 +67,7 @@ export default function Edit({ attributes: { category }, setAttributes }) {
       />
     );
   } else {
-    settings = <p>{__("Loading", "simple-downloads-list")}...</p>;
+    settings = <Spinner />;
   }
 
   return (
@@ -97,7 +79,7 @@ export default function Edit({ attributes: { category }, setAttributes }) {
       </InspectorControls>
 
       <div {...useBlockProps()}>
-        <RawHTML>{blockContent}</RawHTML>
+        {blockContent === null ? <Spinner /> : <RawHTML>{blockContent}</RawHTML>}
       </div>
     </>
   );
