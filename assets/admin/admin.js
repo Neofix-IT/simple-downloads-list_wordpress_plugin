@@ -149,6 +149,9 @@ class SDLAdminEditor {
       });
 
       const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.error ?? result.message ?? response.statusText);
+      }
 
       this.addRow(
         result.data.id,
@@ -161,6 +164,7 @@ class SDLAdminEditor {
     } catch (error) {
       // String not displayed to the user, typically just for developers
       console.error(__("REST error:", "simple-downloads-list"), error);
+      this.editor.querySelector(".popupBox .save-btn").classList.remove("disabled");
     }
   }
 
@@ -186,6 +190,9 @@ class SDLAdminEditor {
       });
 
       const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.error ?? result.message ?? response.statusText);
+      }
 
       this.updateRow(
         data.id,
@@ -198,6 +205,7 @@ class SDLAdminEditor {
     } catch (error) {
       // String not displayed to the user, typically just for developers
       console.error(__("REST error:", "simple-downloads-list"), error);
+      this.editor.querySelector(".popupBox .save-btn").classList.remove("disabled");
     }
   }
   htmlEscape(string) {

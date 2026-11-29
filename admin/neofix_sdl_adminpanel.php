@@ -138,7 +138,7 @@ class NeofixSdlEditor
         $download = isset($params['download']) ? esc_url_raw($params['download']) : null;
 
         // Insert sanitized values using prepared statement
-        $wpdb->insert(
+        $inserted = $wpdb->insert(
             $table_name,
             [
                 'name' => $name,
@@ -156,10 +156,13 @@ class NeofixSdlEditor
             ]
         );
 
-        // Retrieve the latest inserted row
-        $latest = $wpdb->get_row("SELECT * FROM `$table_name` WHERE deleted = 0 ORDER BY id DESC LIMIT 1");
+        if (false === $inserted) {
+            return new WP_REST_Response(['error' => 'Data not inserted'], 500);
+        }
 
-        return rest_ensure_response(["success" => "Data inserted", "data" => $latest]);
+        $inserted_row = $wpdb->get_row($wpdb->prepare("SELECT * FROM `$table_name` WHERE id = %d", $wpdb->insert_id));
+
+        return rest_ensure_response(["success" => "Data inserted", "data" => $inserted_row]);
     }
 
 
@@ -180,9 +183,10 @@ class NeofixSdlEditor
         global $wpdb;
         $table_name = $wpdb->prefix . "neofix_sdl";
 
+        // update() returns 0 when nothing changed, which is still a success
         $updated = $wpdb->update($table_name, $data, ['id' => $id]);
 
-        return rest_ensure_response($updated ? ['success' => 'Data updated'] : ['error' => 'Data not updated']);
+        return rest_ensure_response(false !== $updated ? ['success' => 'Data updated'] : ['error' => 'Data not updated']);
     }
 
     public function delete_download(WP_REST_Request $request)
@@ -194,9 +198,9 @@ class NeofixSdlEditor
 
         global $wpdb;
         $table_name = $wpdb->prefix . "neofix_sdl";
-        $updated = $wpdb->update($table_name, ['deleted' => 1], ['id' => $id]);
+        $deleted = $wpdb->update($table_name, ['deleted' => 1], ['id' => $id]);
 
-        return rest_ensure_response($updated ? ['success' => 'Data updated'] : ['error' => 'Data not updated']);
+        return rest_ensure_response($deleted ? ['success' => 'Data deleted'] : ['error' => 'Data not deleted']);
     }
 }
 
