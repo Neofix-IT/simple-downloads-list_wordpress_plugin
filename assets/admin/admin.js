@@ -296,11 +296,11 @@ class SDLAdminEditor {
         <td></td>
         <td>
         <button class="edit-btn sdl-btn">
-          <i class="fa-solid fa-pen"></i>
+          <span class="dashicons dashicons-edit" aria-hidden="true"></span>
           <span class="btn-text">${__("Edit", "simple-downloads-list")}</span>
         </button>
         <button class="delete-btn sdl-btn">
-          <i class="fa-solid fa-trash"></i>
+          <span class="dashicons dashicons-trash" aria-hidden="true"></span>
           <span class="btn-text">${__("Delete", "simple-downloads-list")}</span>
         </button>
         </td>

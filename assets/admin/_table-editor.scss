@@ -49,6 +49,13 @@ input[type="text"] {
   &.delete-btn {
     background-color: #d83b01;
   }
+
+  .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    vertical-align: middle;
+  }
 }
 
 button:hover {

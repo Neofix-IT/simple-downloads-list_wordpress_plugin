@@ -20,21 +20,13 @@ class NeofixSdlEditor
             return;
         }
 
-        // Load fontawesome
-        wp_enqueue_style(
-            'sdl-fontawesome',
-            NEOFIX_SDL_PATH . 'dist/fontawesome/fontawesome-7.1.0/css/all.min.css',
-            [],
-            '7.1.0'
-        );
-
         // Admin styles
         $style_asset_path = NEOFIX_SDL_PATH_LOCAL . '/dist/admin/admin-styles.asset.php';
         $style_asset = require($style_asset_path);
         wp_enqueue_style(
             'sdl-admin-style',
             NEOFIX_SDL_PATH . 'dist/admin/admin-styles.css',
-            $style_asset['dependencies'],
+            ['dashicons'],
             $style_asset['version']
         );
 
@@ -97,7 +89,7 @@ class NeofixSdlEditor
 
     public function add_admin_menu_page()
     {
-        add_menu_page('Simple Download List', 'Simple downloads list', 'manage_options', 'sdl-adminpanel', [$this, 'render_adminpanel']);
+        add_menu_page(__('Simple Downloads List', 'simple-downloads-list'), __('Simple Downloads List', 'simple-downloads-list'), 'manage_options', 'sdl-adminpanel', [$this, 'render_adminpanel'], 'dashicons-download');
     }
 
     public function render_adminpanel()

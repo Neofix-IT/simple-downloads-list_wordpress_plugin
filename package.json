@@ -6,9 +6,8 @@
   "scripts": {
     "clean": "shx rm -rf dist",
     "copy:images": "shx mkdir -p dist/images && shx cp -R assets/images dist/",
-    "copy:fontawesome": "shx mkdir -p dist/fontawesome && shx cp -R assets/fontawesome/* dist/fontawesome/",
-    "watch": "npm run clean && npm run copy:images && npm run copy:fontawesome && wp-scripts start",
-    "build": "npm run clean && npm run copy:images && npm run copy:fontawesome && wp-scripts build",
+    "watch": "npm run clean && npm run copy:images && wp-scripts start",
+    "build": "npm run clean && npm run copy:images && wp-scripts build",
     "package": "wp-scripts build --env package"
   },
   "repository": {
