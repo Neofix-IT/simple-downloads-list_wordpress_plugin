@@ -5,14 +5,8 @@ const { CleanWebpackPlugin } = require("clean-webpack-plugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
 const ZipPlugin = require("zip-webpack-plugin");
 
-module.exports = (env, argv) => {
-  if (env && env.package) {
-    return [buildConfig, packageConfig];
-  }
-  return buildConfig;
-};
-
-buildConfig = {
+// Compiles the JS / SCSS sources from `assets/` into `dist/`
+const buildConfig = {
   ...defaultConfig,
   entry: {
     // SDL Block Scripts
@@ -30,7 +24,8 @@ buildConfig = {
   },
 };
 
-BUILD_FILES = [
+// Files and folders shipped in the plugin zip
+const PACKAGE_FILES = [
   "admin",
   "blocks",
   "dist",
@@ -42,11 +37,7 @@ BUILD_FILES = [
   "neofix_sdl.php",
 ];
 
-const generatedPatterns = BUILD_FILES.map((folder) => ({
-  from: path.resolve(__dirname, folder),
-  to: folder,
-}));
-
+// Bundles the already built plugin into `build/simple-downloads-list.zip`
 const packageConfig = {
   mode: "production",
   entry: {}, // No compilation needed
@@ -58,21 +49,24 @@ const packageConfig = {
     // 1. Clean the release folder
     new CleanWebpackPlugin(),
 
-    // 2. Copy files from source folders to dist
+    // 2. Copy the plugin files into the release folder
     new CopyWebpackPlugin({
-      patterns: [...generatedPatterns],
+      patterns: PACKAGE_FILES.map((file) => ({
+        from: path.resolve(__dirname, file),
+        to: file,
+      })),
     }),
 
     // 3. Bundle everything into a ZIP
     new ZipPlugin({
-      // **NEW OPTION:** Specifies the directory where the zip file will be saved.
-      path: path.resolve("build"), // Example: Go up one level, then into 'release' folder
-
-      // filename remains the name of the zip file
+      // Directory where the zip file is saved
+      path: path.resolve(__dirname, "build"),
       filename: "simple-downloads-list.zip",
-
-      // pathPrefix remains the root folder *inside* the zip file
+      // Root folder inside the zip file
       pathPrefix: "simple-downloads-list",
     }),
   ],
 };
+
+// `npm run package` builds first, then calls this config with `--env package`
+module.exports = (env) => (env && env.package ? packageConfig : buildConfig);

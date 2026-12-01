@@ -1,22 +1,20 @@
 {
   "name": "simple-downloads-list_wordpress_plugin",
   "version": "1.0.0",
-  "description": "=== Simple Downloads List === Contributors: neofix Donate link: https://neofix.ch Tags: downloads-list, simple, downloads, table, files Requires at least: 6.1 Tested up to: 6.7 Requires PHP: 8.0 Stable tag: 1.4.3 License: MIT License URI: https://github.com/Neofix-IT/simple-downloads-list_wordpress_plugin/blob/main/LICENSE",
-  "main": "index.js",
+  "private": true,
+  "description": "Simple Downloads List WordPress plugin - create a downloads list, quick and easy.",
   "scripts": {
     "clean": "shx rm -rf dist",
-    "copy:images": "shx mkdir -p dist/images && shx cp -R assets/images dist/",
-    "watch": "npm run clean && npm run copy:images && wp-scripts start",
-    "build": "npm run clean && npm run copy:images && wp-scripts build",
-    "package": "wp-scripts build --env package"
+    "watch": "npm run clean && wp-scripts start",
+    "build": "npm run clean && wp-scripts build",
+    "package": "npm run build && wp-scripts build --env package"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Neofix-IT/simple-downloads-list_wordpress_plugin.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Neofix",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/Neofix-IT/simple-downloads-list_wordpress_plugin/issues"
   },
