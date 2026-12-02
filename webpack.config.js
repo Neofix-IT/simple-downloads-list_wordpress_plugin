@@ -13,6 +13,8 @@ const buildConfig = {
     //
     // Note: Index will import style.scss, edit.js and icon.js too -> webpack will compile this
     "blocks/sdl/index": "./assets/blocks/sdl/index.js",
+    // Frontend search for the downloads list (block and shortcode)
+    "blocks/sdl/view": "./assets/blocks/sdl/view.js",
 
     // Adminpanel
     "admin/admin-styles": "./assets/admin/admin.scss",
