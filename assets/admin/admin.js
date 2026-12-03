@@ -1,4 +1,4 @@
-import { __, _x, sprintf } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 
 class SDLAdminEditor {
   init(tableEditor) {
@@ -13,9 +13,8 @@ class SDLAdminEditor {
     this.loadTable();
   }
 
-  async loadTable(filter = "", page = 1) {
+  async loadTable() {
     try {
-      const data = { filter: filter, page: page };
       const route = `${this.restUrl}all`;
       const response = await fetch(route, {
         method: "GET",
@@ -28,8 +27,8 @@ class SDLAdminEditor {
       const result = await response.json();
       result.forEach((item) => {
         this.addRow(
-          item["id"],
-          item["name"],
+          item.id,
+          item.name,
           item.description,
           item.category,
           item.download
@@ -84,32 +83,32 @@ class SDLAdminEditor {
   }
 
   pickDownloadFile() {
-    let image_frame;
+    // Reuse the media frame once it has been created
+    if (!this.mediaFrame) {
+      this.mediaFrame = wp.media({
+        title: __("Select Media", "simple-downloads-list"),
+        multiple: false,
+        button: {
+          text: __("Select", "simple-downloads-list"),
+        },
+      });
 
-    if (image_frame) {
-      image_frame.open();
-      return;
+      this.mediaFrame.on("select", () => {
+        const attachment = this.mediaFrame
+          .state()
+          .get("selection")
+          .first()
+          .toJSON();
+        this.editor.querySelector(".popupBox form #download").value =
+          attachment.url;
+      });
     }
 
-    image_frame = wp.media({
-      title: __("Select Media", "simple-downloads-list"),
-      multiple: true,
-      button: {
-        text: __("Select", "simple-downloads-list"),
-      },
-    });
-
-    image_frame.on("select", () => {
-      const attachment = image_frame.state().get("selection").first().toJSON();
-      const imageUrl = attachment.url;
-      this.editor.querySelector(".popupBox form #download").value = imageUrl;
-    });
-
-    image_frame.open();
+    this.mediaFrame.open();
   }
 
   validatePopupForm() {
-    const form = document.querySelector(".popupBox form");
+    const form = this.editor.querySelector(".popupBox form");
     let isValid = true;
 
     // Clear previous error styles
@@ -207,14 +206,6 @@ class SDLAdminEditor {
       console.error(__("REST error:", "simple-downloads-list"), error);
       this.editor.querySelector(".popupBox .save-btn").classList.remove("disabled");
     }
-  }
-  htmlEscape(string) {
-    return string
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;")
-      .replaceAll("'", "&#039;");
   }
 
   updateRow(id, name, description, category, download) {
@@ -349,18 +340,6 @@ class SDLAdminEditor {
       // String not displayed to the user, typically just for developers
       console.error(__("REST error:", "simple-downloads-list"), error);
     }
-  }
-
-  async load(filter, page) {
-    return fetch(
-      `/wp-json/sdl/v1/downloads?filter=${encodeURIComponent(
-        filter
-      )}&page=${encodeURIComponent(page)}`
-    )
-      .then((response) => response.json())
-      .then((data) => {
-        return data;
-      });
   }
 }
 

@@ -15,7 +15,7 @@ class NeofixSdlEditor
 
     function enqueue_admin_assets($hook)
     {
-        // Only load on your custom admin page
+        // Only load on the plugin's admin page
         if ($hook !== 'toplevel_page_sdl-adminpanel') {
             return;
         }
@@ -46,7 +46,7 @@ class NeofixSdlEditor
         // Enqueue media uploader, required for media selection
         wp_enqueue_media();
 
-        // Pass rest-url to script.js
+        // Pass rest-url to admin-scripts.js
         wp_localize_script('sdl-admin-script', 'sdlRest', array(
             'rest_url' => esc_url_raw(rest_url('neofix-sdl/v1/')),
             'nonce'    => wp_create_nonce('wp_rest')
