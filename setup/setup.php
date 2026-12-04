@@ -67,6 +67,7 @@ class NeofixSdlSetup
         $table_name = $wpdb->prefix . 'neofix_sdl';
 
         $wpdb->query("DROP TABLE IF EXISTS `$table_name`");
+        delete_metadata('user', 0, NeofixSdlDiscontinuationNotice::DISMISSED_META_KEY, '', true);
     }
 }
 

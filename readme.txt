@@ -13,6 +13,8 @@ Provide a list of downloads for your visitors - quick and easy. With download ca
 
 == Description ==
 
+**This plugin is discontinued.** Version 1.5.1 is the final release. In the age of AI, a plugin like this no longer adds much benefit, so we are gracefully discontinuing it. Existing download lists keep working, but there will be no further updates, compatibility fixes or security patches. We recommend moving your downloads to another solution in the near future. Thank you for using Simple Downloads List!
+
 Simple Downloads List allows you to provide multiple downloads as a beautiful list for your visitors. Simply add your downloads in the admin section and start using the block or shortcode.
 
 = Main features: =

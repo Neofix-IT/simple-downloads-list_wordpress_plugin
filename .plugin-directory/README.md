@@ -10,6 +10,9 @@
 [![Website](https://img.shields.io/badge/Web-neofix.ch-brightgreen?style=for-the-badge)](https://neofix.ch)
 [![GitHub](https://img.shields.io/github/license/Neofix-IT/simple-downloads-list_wordpress_plugin?style=for-the-badge&color=red)](LICENSE)
 
+> [!WARNING]
+> **This plugin is discontinued.** Version 1.5.1 is the final release. In the age of AI, a plugin like this no longer adds much benefit, so we are gracefully discontinuing it. There will be no further updates, compatibility fixes or security patches, and this repository is archived.
+
 ## What is Simple downloads list?
 
 Simple Downloads List allows you to provide multiple downloads as a beautiful list for your visitors. Simply add your downloads in the admin section and insert the shortcode.
