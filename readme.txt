@@ -3,9 +3,9 @@ Contributors: neofix
 Donate link: https://neofix.ch
 Tags: downloads-list, simple, downloads, table, files
 Requires at least: 6.1
-Tested up to: 6.8
+Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: MIT
 License URI: https://github.com/Neofix-IT/simple-downloads-list_wordpress_plugin/blob/main/LICENSE
 
@@ -47,7 +47,22 @@ Download and install "Simple Downloads List" from WordPress plugins. Add your do
 2. Frontend mobile
 3. Adminpanel
 
+== Upgrade Notice ==
+
+= 1.5.1 =
+Final release. Simple Downloads List is discontinued and will not receive further updates or security fixes.
+
 == Changelog ==
+
+= v 1.5.1 = 
+
+Final release: the plugin is discontinued, an admin notice informs about the end of support
+Tested with WordPress 7.1
+Replaced FontAwesome with the built-in WordPress Dashicons (much smaller plugin)
+Search now works with several download lists on the same page (list markup uses classes instead of IDs)
+Editors can now use the block preview, not only administrators
+Fixed translations not loading, missing mobile label for descriptions and categories with special characters in the block editor
+Escaped all translated output and removed unused code
 
 = v 1.5.0 = 
 

@@ -1,6 +1,6 @@
 {
   "name": "simple-downloads-list_wordpress_plugin",
-  "version": "1.0.0",
+  "version": "1.5.1",
   "private": true,
   "description": "Simple Downloads List WordPress plugin - create a downloads list, quick and easy.",
   "scripts": {
